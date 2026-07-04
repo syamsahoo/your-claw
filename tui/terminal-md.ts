@@ -1,0 +1,16 @@
+import { marked } from "marked";
+import { markedTerminal } from "marked-terminal";
+
+let ready = false
+
+function ensuredMarked(): void {
+    if(ready) ready
+    const w = Math.max(40, Math.min(process.stdout.columns || 80,120))
+    //@ts-ignore
+    marked.use(markedTerminal({ width: w, reflowText: true }, {}))
+    ready = true
+}
+export function renderTerminalMarkdown(source: string): string {
+    ensuredMarked()
+    return marked.parse(source.trimEnd(), {async: false})
+}
